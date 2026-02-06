@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Be My Valentine?</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #8b0000; /* Deep burgundy */
+        --secondary: #ffb3ba; /* Soft blush */
+        --accent: #ffd700; /* Gold */
+        --text: #4a0e4e; /* Rich purple */
+        --shadow: rgba(0, 0, 0, 0.3);
+      }
+      body {
+        font-family: "Lato", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--secondary),
+          #ffe4e1
+        );
+        color: var(--text);
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        position: relative;
+        animation: pageFadeIn 3s ease-in-out;
+      }
+      @keyframes pageFadeIn {
+        from {
+          opacity: 0;
+          filter: blur(5px);
+        }
+        to {
+          opacity: 1;
+          filter: blur(0);
+        }
+      }
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at center,
+          transparent 40%,
+          rgba(0, 0, 0, 0.1) 100%
+        );
+        pointer-events: none;
+      }
+      body::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10c-10 0-18 8-18 18 0 8 6 14 14 16v6h8v-6c8-2 14-8 14-16 0-10-8-18-18-18z' fill='%23ffb3ba' opacity='0.1'/%3E%3C/svg%3E");
+        background-size: 150px 150px;
+        opacity: 0.2;
+        animation: parallax 20s linear infinite;
+        pointer-events: none;
+      }
+      @keyframes parallax {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-100px);
+        }
+      }
+      h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 5em;
+        margin-bottom: 40px;
+        text-shadow:
+          4px 4px 8px var(--shadow),
+          0 0 20px var(--accent);
+        letter-spacing: 2px;
+        animation: titleGlow 4s ease-in-out infinite alternate;
+        color: var(--primary);
+      }
+      @keyframes titleGlow {
+        from {
+          text-shadow: 4px 4px 8px var(--shadow);
+        }
+        to {
+          text-shadow:
+            4px 4px 8px var(--shadow),
+            0 0 30px var(--accent);
+        }
+      }
+      .container {
+        display: grid;
+        grid-template-rows: auto auto auto;
+        gap: 50px;
+        align-items: center;
+      }
+      .buttons {
+        display: flex;
+        gap: 80px;
+        justify-content: center;
+        animation: buttonSlideIn 3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      @keyframes buttonSlideIn {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      button {
+        font-family: "Lato", sans-serif;
+        font-size: 1.8em;
+        font-weight: 700;
+        padding: 20px 40px;
+        border: 3px solid var(--accent);
+        border-radius: 60px;
+        cursor: pointer;
+        transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        box-shadow: 0 10px 20px var(--shadow);
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(45deg, var(--secondary), var(--accent));
+        color: var(--text);
+      }
+      button::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s,
+          height 0.6s;
+      }
+      button:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+      button:hover {
+        transform: scale(1.05) translateY(-5px);
+        box-shadow:
+          0 15px 30px var(--shadow),
+          0 0 40px var(--accent);
+      }
+      button:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 5px;
+      }
+      #yes {
+        background: linear-gradient(45deg, var(--primary), #b22222);
+        color: white;
+      }
+      #no {
+        position: relative;
+      }
+      .hearts {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .heart {
+        position: absolute;
+        font-size: 2em;
+        animation:
+          heartFloat 10s infinite linear,
+          sway 3s ease-in-out infinite alternate;
+        opacity: 0.7;
+      }
+      .heart:nth-child(odd) {
+        color: var(--primary);
+      }
+      .heart:nth-child(even) {
+        color: var(--accent);
+      }
+      .heart:nth-child(3n) {
+        color: var(--secondary);
+      }
+      @keyframes heartFloat {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      @keyframes sway {
+        from {
+          transform: translateX(-5px);
+        }
+        to {
+          transform: translateX(5px);
+        }
+      }
+      .message {
+        font-size: 1.8em;
+        font-weight: 400;
+        margin-top: 20px;
+        display: none;
+        animation: messageAppear 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        padding: 20px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 5px 15px var(--shadow);
+      }
+      @keyframes messageAppear {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .success {
+        color: var(--primary);
+        font-weight: 700;
+        position: relative;
+      }
+      .success::after {
+        content: "💖🎊";
+        position: absolute;
+        top: -20px;
+        right: -40px;
+        animation: celebrate 1.5s infinite ease-in-out;
+      }
+      @keyframes celebrate {
+        0%,
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          transform: scale(1.2) rotate(10deg);
+        }
+      }
+      .tease {
+        color: var(--text);
+        font-style: italic;
+        font-weight: 600;
+      }
+      footer {
+        position: absolute;
+        bottom: 20px;
+        font-size: 0.9em;
+        color: rgba(0, 0, 0, 0.5);
+        animation: fadeIn 4s ease-in-out;
+      }
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 3em;
+        }
+        .buttons {
+          gap: 40px;
+          flex-direction: column;
+        }
+        button {
+          font-size: 1.4em;
+          padding: 15px 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+      <h1>Will You Be My Valentine? 💖</h1>
+      <div class="buttons">
+        <button id="yes">Yes! 😍</button>
+        <button id="no">No 😏</button>
+      </div>
+      <div class="message" id="message"></div>
+    </div>
+    <footer>Made with love 💕</footer>
+
+    <script>
+      // Generate sophisticated floating hearts
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDelay = Math.random() * 10 + "s";
+        heart.style.fontSize = Math.random() * 2 + 1.5 + "em";
+        document.getElementById("hearts").appendChild(heart);
+        setTimeout(() => heart.remove(), 10000);
+      }
+      setInterval(createHeart, 800);
+
+      // Enhanced button interactions
+      const yesBtn = document.getElementById("yes");
+      const noBtn = document.getElementById("no");
+      const message = document.getElementById("message");
+
+      yesBtn.addEventListener("click", () => {
+        message.innerHTML =
+          '<span class="success">Forever yours! Happy Valentines, my love! 💕</span>';
+        message.style.display = "block";
+        noBtn.style.display = "none";
+        // Trigger extra hearts on success
+        for (let i = 0; i < 10; i++) {
+          setTimeout(createHeart, i * 100);
+        }
+      });
+
+      noBtn.addEventListener("click", () => {
+        const maxX = window.innerWidth - noBtn.offsetWidth;
+        const maxY = window.innerHeight - noBtn.offsetHeight;
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+        noBtn.style.position = "absolute";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+        noBtn.style.transition =
+          "all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)"; // Smooth move
+
+        message.innerHTML =
+          '<span class="tease">Think again, darling! 😉</span>';
+        message.style.display = "block";
+        setTimeout(() => (message.style.display = "none"), 3000);
+      });
+    </script>
+  </body>
+</html>
